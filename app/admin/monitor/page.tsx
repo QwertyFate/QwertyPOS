@@ -56,14 +56,14 @@ function Insight({
 }) {
   return (
     <p
-      className={`flex flex-wrap items-center gap-x-2 rounded-2xl px-3 py-1.5 text-base font-semibold ${
+      className={`flex min-w-0 flex-wrap items-center gap-x-2 rounded-2xl px-3 py-1.5 text-base font-semibold break-words ${
         tone === "leaf"
           ? "bg-leaf-soft text-leaf-deep"
           : "bg-brick-soft text-brick"
       }`}
     >
       <span className="font-bold">{label}:</span>
-      <span className="tnum">{value}</span>
+      <span className="tnum min-w-0">{value}</span>
     </p>
   );
 }
@@ -256,7 +256,7 @@ export default async function MonitorPage({
           className="mt-3 flex items-start gap-2 rounded-2xl border-2 border-ochre/30 bg-ochre-soft p-3 text-base font-semibold text-ochre active:scale-[0.99]"
         >
           <IconAlert className="mt-0.5 h-5 w-5 shrink-0" />
-          <span className="flex-1">{profitHint}</span>
+          <span className="min-w-0 flex-1 break-words">{profitHint}</span>
           <IconChevronRight className="mt-0.5 h-5 w-5 shrink-0" />
         </Link>
       )}
@@ -357,9 +357,9 @@ export default async function MonitorPage({
                 {L.topProducts}
               </h3>
               {bestProfit && bestProfit.profitCents !== null && (
-                <span className="text-base font-semibold text-ink-soft">
+                <span className="min-w-0 text-base font-semibold break-words text-ink-soft">
                   {L.bestProfit}: {bestProfit.name}{" "}
-                  <span className="tnum text-leaf-deep">
+                  <span className="tnum whitespace-nowrap text-leaf-deep">
                     {formatPeso(bestProfit.profitCents)}
                   </span>
                 </span>
@@ -372,7 +372,7 @@ export default async function MonitorPage({
                   className="rounded-2xl border border-line bg-card p-3"
                 >
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-semibold text-ink">
+                    <span className="min-w-0 font-semibold break-words text-ink">
                       {product.name}
                     </span>
                     <span className="tnum shrink-0 font-semibold text-leaf-deep">
@@ -470,7 +470,9 @@ export default async function MonitorPage({
                   key={item.id}
                   className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-3 text-base font-semibold text-ink"
                 >
-                  <span className="min-w-0 truncate">{item.name}</span>
+                  <span className="line-clamp-2 min-w-0 leading-snug break-words">
+                    {item.name}
+                  </span>
                   <span className="tnum shrink-0 rounded-full border border-line bg-paper px-3 py-0.5 text-sm font-bold text-ink-soft">
                     {L.stock}: {stockText(item.stock, L)}
                   </span>

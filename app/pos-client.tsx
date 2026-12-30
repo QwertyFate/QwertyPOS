@@ -69,17 +69,17 @@ function ProductTile({
       type="button"
       onClick={onAdd}
       disabled={soldOut}
-      className="relative flex min-h-28 flex-col justify-between gap-3 rounded-2xl border-2 border-line bg-card p-3.5 text-left transition active:scale-[0.98] active:border-leaf active:bg-leaf-soft disabled:opacity-55 disabled:active:scale-100 disabled:active:border-line disabled:active:bg-card"
+      className="relative flex min-h-28 flex-col justify-between gap-2.5 rounded-2xl border-2 border-line bg-card p-3 text-left transition active:scale-[0.98] active:border-leaf active:bg-leaf-soft disabled:opacity-55 disabled:active:scale-100 disabled:active:border-line disabled:active:bg-card sm:gap-3 sm:p-3.5"
     >
       {qty > 0 && (
         <span className="tnum absolute -top-2 -right-2 flex h-8 min-w-8 items-center justify-center rounded-full bg-leaf px-2 text-base font-bold text-paper shadow-sm">
           {qty}
         </span>
       )}
-      <span className="line-clamp-2 text-lg leading-snug font-semibold break-words text-ink">
+      <span className="line-clamp-3 text-lg leading-snug font-semibold break-words text-ink">
         <Highlight text={product.name} query={query} />
       </span>
-      <span className="flex flex-col gap-2">
+      <span className="flex flex-col gap-1.5 sm:gap-2">
         {product.stock !== null && (
           <span
             className={`tnum text-sm font-bold ${
@@ -93,11 +93,11 @@ function ProductTile({
             {stockLabel}
           </span>
         )}
-        <span className="flex items-end justify-between gap-2">
-          <span className="tnum font-display text-2xl leading-none font-semibold text-leaf-deep">
+        <span className="flex flex-wrap items-end justify-between gap-x-2 gap-y-1">
+          <span className="tnum font-display min-w-0 text-xl leading-none font-semibold break-words text-leaf-deep sm:text-2xl">
             {formatPeso(toCents(product.price))}
           </span>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-line text-ink-soft">
+          <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-line text-ink-soft sm:h-9 sm:w-9">
             <IconPlus className="h-4 w-4" />
           </span>
         </span>
@@ -306,8 +306,10 @@ export default function PosClient({
     });
   }
 
+  // Phones keep two columns; from sm up the grid adds as many ~10rem columns
+  // as the space allows (tablet portrait 3, tablet/desktop with the cart open 4+).
   const gridClass =
-    "grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5";
+    "grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] sm:gap-3";
 
   return (
     <div className="flex h-dvh flex-col bg-paper">
@@ -316,7 +318,7 @@ export default function PosClient({
           <p className="text-xs font-bold tracking-[0.22em] text-ink-faint uppercase">
             {L.storeEyebrow}
           </p>
-          <h1 className="font-display truncate text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display line-clamp-2 text-2xl leading-tight font-semibold tracking-tight break-words text-ink sm:text-3xl">
             {storeName}
           </h1>
         </div>
@@ -358,7 +360,7 @@ export default function PosClient({
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck={false}
-                className="h-16 w-full rounded-2xl border-2 border-line bg-card pr-14 pl-14 text-2xl font-semibold text-ink transition-colors placeholder:font-medium placeholder:text-ink-faint focus:border-leaf"
+                className="h-16 w-full rounded-2xl border-2 border-line bg-card pr-14 pl-14 text-xl font-semibold text-ink placeholder:font-medium placeholder:text-ink-faint focus:border-leaf sm:text-2xl"
               />
               {query !== "" && (
                 <button
@@ -380,15 +382,15 @@ export default function PosClient({
                     key={chip.key}
                     type="button"
                     onClick={() => setCatFilter(chip.key)}
-                    className={`flex h-14 shrink-0 items-center gap-2 rounded-2xl border-2 px-4 text-lg font-bold whitespace-nowrap transition active:scale-[0.97] ${
+                    className={`flex h-14 max-w-[min(78vw,20rem)] shrink-0 items-center gap-2 rounded-2xl border-2 px-4 text-lg font-bold transition active:scale-[0.97] ${
                       active
                         ? "border-leaf bg-leaf text-paper"
                         : "border-line bg-card text-ink-soft"
                     }`}
                   >
-                    {chip.label}
+                    <span className="min-w-0 truncate">{chip.label}</span>
                     <span
-                      className={`tnum text-base font-semibold ${
+                      className={`tnum shrink-0 text-base font-semibold ${
                         active ? "text-paper/70" : "text-ink-faint"
                       }`}
                     >
@@ -450,10 +452,10 @@ export default function PosClient({
                 {sections.map((section) => (
                   <section key={section.key}>
                     <h2 className="sticky top-0 z-10 -mx-3 flex items-baseline gap-2 border-b border-line bg-paper/95 px-3 py-2 backdrop-blur">
-                      <span className="font-display text-2xl font-semibold tracking-tight text-ink">
+                      <span className="font-display min-w-0 text-2xl leading-tight font-semibold tracking-tight break-words text-ink">
                         {section.title}
                       </span>
-                      <span className="tnum text-base font-semibold text-ink-faint">
+                      <span className="tnum shrink-0 text-base font-semibold text-ink-faint">
                         {section.items.length}
                       </span>
                     </h2>
@@ -487,7 +489,7 @@ export default function PosClient({
           </div>
         </main>
 
-        <aside className="hidden w-[400px] shrink-0 border-l border-line bg-card lg:block">
+        <aside className="hidden w-[380px] shrink-0 border-l border-line bg-card lg:block xl:w-[420px]">
           <CartPanel
             lines={cart}
             totalCents={totalCents}
@@ -499,8 +501,8 @@ export default function PosClient({
         </aside>
       </div>
 
-      {/* Mobile bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card/95 p-3 backdrop-blur lg:hidden">
+      {/* Mobile bottom bar — safe-area padding keeps it above the home indicator. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <button
           type="button"
           onClick={() => setCartOpen(true)}
@@ -528,8 +530,8 @@ export default function PosClient({
       </div>
 
       {cartOpen && (
-        <div className="fixed inset-0 z-40 bg-ink/50 lg:hidden">
-          <div className="absolute inset-x-0 top-12 bottom-0 overflow-hidden rounded-t-3xl border-t border-line bg-card">
+        <div className="animate-fade fixed inset-0 z-40 bg-ink/50 lg:hidden">
+          <div className="animate-rise absolute inset-x-0 top-12 bottom-0 overflow-hidden rounded-t-3xl border-t border-line bg-card">
             <div className="flex h-16 items-center justify-end border-b border-line px-4">
               <button
                 type="button"

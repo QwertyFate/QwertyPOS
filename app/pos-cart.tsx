@@ -177,15 +177,15 @@ export function PayModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-4"
+      className="animate-fade fixed inset-0 z-50 flex items-stretch justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-4"
     >
-      <div className="flex w-full max-w-3xl flex-col overflow-y-auto bg-card p-5 sm:rounded-3xl sm:border sm:border-line sm:p-7">
+      <div className="animate-rise flex w-full max-w-3xl flex-col overflow-y-auto bg-card p-5 sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl sm:border sm:border-line sm:p-7">
         <div className="flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-bold tracking-[0.18em] text-ink-faint uppercase">
               {L.total}
             </p>
-            <p className="tnum font-display text-5xl leading-tight font-semibold text-leaf-deep">
+            <p className="tnum font-display text-4xl leading-tight font-semibold break-words text-leaf-deep sm:text-5xl">
               {formatPeso(totalCents)}
             </p>
           </div>
@@ -216,7 +216,7 @@ export function PayModal({
                 {L.clear}
               </button>
             </div>
-            <div className="tnum font-display mt-1.5 flex h-20 items-center justify-end rounded-2xl border-2 border-line bg-paper px-4 text-4xl font-semibold text-ink">
+            <div className="tnum font-display mt-1.5 flex h-20 items-center justify-end rounded-2xl border-2 border-line bg-paper px-4 text-3xl font-semibold text-ink sm:text-4xl">
               ₱{displayCash}
             </div>
 
@@ -316,12 +316,12 @@ export function DoneModal({
 }) {
   const L = useLabels();
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-3xl border border-line bg-card p-7 text-center">
+    <div className="animate-fade fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm">
+      <div className="animate-pop max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-line bg-card p-5 text-center sm:p-7">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-leaf-soft text-leaf">
           <IconCheckCircle className="h-9 w-9" />
         </div>
-        <h2 className="font-display mt-3 text-4xl font-semibold tracking-tight text-leaf-deep">
+        <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight break-words text-balance text-leaf-deep sm:text-4xl">
           {L.thankYou}
         </h2>
         <p className="tnum mt-1 text-base font-semibold text-ink-faint">
@@ -347,7 +347,7 @@ export function DoneModal({
           <p className="text-sm font-bold tracking-[0.18em] text-paper/75 uppercase">
             {L.change}
           </p>
-          <p className="tnum font-display text-6xl leading-none font-semibold">
+          <p className="tnum font-display text-5xl leading-none font-semibold break-words sm:text-6xl">
             {formatPeso(toCents(result.change))}
           </p>
         </div>

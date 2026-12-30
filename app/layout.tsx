@@ -53,7 +53,7 @@ export default async function RootLayout({
 
   return (
     <html lang={lang} className={`${fraunces.variable} ${publicSans.variable}`}>
-      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+      <body className="min-h-dvh bg-paper font-sans text-ink antialiased">
         <I18nProvider lang={lang}>{children}</I18nProvider>
       </body>
     </html>

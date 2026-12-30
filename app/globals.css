@@ -22,6 +22,42 @@
   --color-ochre: #86600f;
   --color-ochre-soft: #f5ebd2;
   --color-mark: #f1dd8d;
+
+  /* Shared motion: short, soft rises for cards/dialogs, fades for scrims. */
+  --animate-rise: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.18s ease-out both;
+  --animate-pop: pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @layer base {
@@ -32,6 +68,8 @@
   /* Bigger base size = elderly-friendly everywhere (Tailwind sizes are rem-based). */
   html {
     font-size: 18px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -43,6 +81,15 @@
   button {
     touch-action: manipulation;
     cursor: pointer;
+  }
+
+  /* Every control eases instead of snapping (specificity 0, so Tailwind's own
+     transition-* utilities and active:/hover: states still take precedence). */
+  :where(a, button, input, select, summary, textarea) {
+    transition-property: color, background-color, border-color, outline-color,
+      box-shadow, opacity, transform, filter;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-duration: 150ms;
   }
 
   input,
@@ -64,6 +111,26 @@
 @layer utilities {
   .tnum {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Secondary helper copy that isn't needed on short viewports (small phones,
+     landscape phones), so the PIN pad stays a no-scroll, centered card. */
+  @media (max-height: 700px) {
+    .hide-short {
+      display: none;
+    }
+  }
+}
+
+/* Motion is a nicety, never a requirement: respect the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

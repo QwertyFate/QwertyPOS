@@ -6,15 +6,15 @@ import { IconAlert, IconRefresh } from "./icons";
 export default function Error({ reset }: { reset: () => void }) {
   const L = useLabels();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-paper p-6">
-      <div className="w-full max-w-lg rounded-3xl border border-line bg-card p-8 text-center">
+    <div className="flex min-h-dvh flex-col bg-paper p-4 sm:p-6">
+      <div className="animate-rise m-auto w-full max-w-lg rounded-3xl border border-line bg-card p-6 text-center sm:p-8">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brick-soft text-brick">
           <IconAlert className="h-7 w-7" />
         </div>
-        <h1 className="font-display mt-4 text-3xl font-semibold tracking-tight text-ink">
+        <h1 className="font-display mt-4 text-2xl font-semibold tracking-tight break-words text-balance text-ink sm:text-3xl">
           {L.errConnectTitle}
         </h1>
-        <p className="mt-2 text-lg font-medium text-ink-soft">
+        <p className="mt-2 text-base font-medium break-words text-pretty text-ink-soft sm:text-lg">
           {L.errConnectBody}
         </p>
         <button

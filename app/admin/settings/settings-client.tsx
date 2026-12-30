@@ -162,7 +162,7 @@ export default function SettingsClient({
   const labelClass = "mt-4 block text-base font-bold text-ink-soft";
   const cardClass = "rounded-3xl border border-line bg-card p-5";
   const titleClass =
-    "font-display text-2xl font-semibold tracking-tight text-ink";
+    "font-display text-2xl leading-tight font-semibold tracking-tight break-words text-balance text-ink";
 
   return (
     <div className="space-y-6">

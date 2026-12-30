@@ -104,11 +104,11 @@ export default async function AuditPage({
                 >
                   {log.actor}
                 </span>
-                <span className="rounded-full border border-line bg-paper px-3 py-0.5 text-sm font-semibold text-ink-faint">
+                <span className="max-w-full rounded-full border border-line bg-paper px-3 py-0.5 text-sm font-semibold break-all text-ink-faint">
                   {log.action}
                 </span>
               </div>
-              <p className="mt-1.5 text-lg font-semibold text-ink">
+              <p className="mt-1.5 text-lg leading-snug font-semibold break-words text-ink">
                 {log.summary}
               </p>
               {log.details && (
@@ -116,7 +116,7 @@ export default async function AuditPage({
                   <summary className="cursor-pointer py-1 text-base font-bold text-leaf-deep">
                     {L.details}
                   </summary>
-                  <pre className="mt-1 overflow-x-auto rounded-xl border border-line bg-paper p-3 text-sm text-ink-soft">
+                  <pre className="mt-1 max-w-full overflow-x-auto rounded-xl border border-line bg-paper p-3 text-sm text-ink-soft">
                     {JSON.stringify(log.details, null, 2)}
                   </pre>
                 </details>

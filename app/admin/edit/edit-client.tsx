@@ -409,19 +409,19 @@ export default function EditClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
+          className="animate-fade fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-md rounded-3xl border border-line bg-card p-6 text-center">
+          <div className="animate-pop max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-line bg-card p-5 text-center sm:p-6">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brick-soft text-brick">
               <IconAlert className="h-7 w-7" />
             </div>
-            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-ink">
+            <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight break-words text-balance text-ink sm:text-3xl">
               {L.confirmDeleteTitle}
             </h2>
-            <p className="mt-1 text-xl font-semibold break-words text-ink">
+            <p className="mt-1 text-xl font-semibold break-words text-balance text-ink">
               {deleteTarget.name}
             </p>
-            <p className="mt-1 text-base font-medium text-ink-faint">
+            <p className="mt-1 text-base font-medium break-words text-pretty text-ink-faint">
               {L.confirmDeleteBody}
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">

@@ -30,13 +30,15 @@ export default function StaffGate({
           <p className="text-xs font-bold tracking-[0.22em] text-ink-faint uppercase">
             {L.storeEyebrow}
           </p>
-          <h1 className="font-display truncate text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display line-clamp-2 text-2xl leading-tight font-semibold tracking-tight break-words text-ink sm:text-3xl">
             {storeName}
           </h1>
         </div>
       </header>
-      <main className="flex flex-1 items-start justify-center px-4 pb-16">
-        <div className="w-full max-w-md">
+      {/* m-auto centers the card in the leftover height without ever clipping
+          the top when the viewport is short. */}
+      <main className="flex flex-1 flex-col px-3 py-3 sm:px-4 sm:py-4">
+        <div className="m-auto w-full max-w-md sm:max-w-2xl">
           {master ? (
             <MasterGate
               variant="pos"
@@ -54,7 +56,7 @@ export default function StaffGate({
                   <button
                     type="button"
                     onClick={() => setMaster(true)}
-                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-ochre/25 bg-ochre-soft py-3 text-lg font-bold text-ochre active:scale-[0.99]"
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-ochre/25 bg-ochre-soft px-4 py-2 text-lg font-bold text-ochre active:scale-[0.98] sm:min-h-12 sm:py-2.5"
                   >
                     {L.forgotPin}
                   </button>

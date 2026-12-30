@@ -73,24 +73,28 @@ export default function MasterGate({
   }
 
   const inputClass =
-    "mt-1 h-16 w-full rounded-2xl border-2 border-line bg-card px-4 text-2xl font-bold tracking-[0.2em] text-ink outline-none placeholder:tracking-normal placeholder:text-ink-faint focus:border-ochre";
-  const labelClass = "mt-4 block text-base font-bold text-ink-soft";
+    "mt-1 h-[clamp(3.25rem,8dvh,4rem)] w-full rounded-2xl border-2 border-line bg-card px-4 text-xl font-bold tracking-[0.2em] text-ink outline-none placeholder:tracking-normal placeholder:text-ink-faint focus:border-ochre sm:text-2xl";
+  const labelClass = "block text-base font-bold break-words text-ink-soft";
 
   return (
-    <div className="mx-auto mt-4 w-full max-w-md rounded-3xl border border-line bg-card p-6">
-      <div className="flex justify-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ochre-soft text-ochre">
-          <IconKey className="h-6 w-6" />
+    <div
+      className={`animate-rise mx-auto w-full rounded-3xl border border-line bg-card p-4 shadow-sm sm:p-6 ${
+        canReset ? "sm:max-w-xl" : "sm:max-w-md"
+      }`}
+    >
+      <div className="flex items-center justify-center gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ochre-soft text-ochre sm:h-12 sm:w-12">
+          <IconKey className="h-5 w-5 sm:h-6 sm:w-6" />
         </span>
+        <h2 className="font-display min-w-0 text-2xl leading-tight font-semibold tracking-tight break-words text-balance text-ink sm:text-3xl">
+          {L.masterCard}
+        </h2>
       </div>
-      <h2 className="font-display mt-3 text-center text-3xl font-semibold tracking-tight text-ink">
-        {L.masterCard}
-      </h2>
-      <p className="mt-1 text-center text-base font-semibold text-ink-faint">
+      <p className="mt-1 text-center text-sm font-semibold break-words text-pretty text-ink-faint sm:text-base">
         {canReset ? L.masterResetHint : L.masterPosHint}
       </p>
 
-      <label htmlFor="master-pin" className={labelClass}>
+      <label htmlFor="master-pin" className={`mt-4 ${labelClass}`}>
         {L.masterPinLabel}
       </label>
       <input
@@ -105,42 +109,49 @@ export default function MasterGate({
       />
 
       {canReset && (
-        <>
-          <label htmlFor="master-new-pin" className={labelClass}>
-            {L.masterNewPinOptional}
-          </label>
-          <input
-            id="master-new-pin"
-            type="password"
-            inputMode="numeric"
-            autoComplete="off"
-            value={newPin}
-            onChange={(e) => setNewPin(pinOnly(e.target.value))}
-            className={inputClass}
-          />
-          <label htmlFor="master-confirm-pin" className={labelClass}>
-            {L.confirmPin}
-          </label>
-          <input
-            id="master-confirm-pin"
-            type="password"
-            inputMode="numeric"
-            autoComplete="off"
-            value={confirmPin}
-            onChange={(e) => setConfirmPin(pinOnly(e.target.value))}
-            className={inputClass}
-          />
-        </>
+        <div className="mt-3 grid gap-x-3 gap-y-2 sm:grid-cols-2">
+          <div className="min-w-0">
+            <label htmlFor="master-new-pin" className={labelClass}>
+              {L.masterNewPinOptional}
+            </label>
+            <input
+              id="master-new-pin"
+              type="password"
+              inputMode="numeric"
+              autoComplete="off"
+              value={newPin}
+              onChange={(e) => setNewPin(pinOnly(e.target.value))}
+              className={inputClass}
+            />
+          </div>
+          <div className="min-w-0">
+            <label htmlFor="master-confirm-pin" className={labelClass}>
+              {L.confirmPin}
+            </label>
+            <input
+              id="master-confirm-pin"
+              type="password"
+              inputMode="numeric"
+              autoComplete="off"
+              value={confirmPin}
+              onChange={(e) => setConfirmPin(pinOnly(e.target.value))}
+              className={inputClass}
+            />
+          </div>
+        </div>
       )}
 
       {error && (
-        <p className="mt-3 flex items-center justify-center gap-2 text-center text-lg font-bold text-brick">
+        <p
+          role="alert"
+          className="animate-pop mt-3 flex items-center justify-center gap-2 text-center text-base leading-snug font-bold break-words text-brick sm:text-lg"
+        >
           <IconAlert className="h-5 w-5 shrink-0" />
           {error}
         </p>
       )}
       {lockLeft > 0 && (
-        <p className="tnum mt-1 text-center text-lg font-bold text-ink-faint">
+        <p className="tnum mt-1 text-center text-base font-bold text-ink-faint sm:text-lg">
           {lockLeft}s
         </p>
       )}
@@ -149,7 +160,7 @@ export default function MasterGate({
         type="button"
         disabled={busy || lockLeft > 0 || masterPin.length < 4}
         onClick={submit}
-        className="mt-4 h-20 w-full rounded-2xl bg-ochre text-2xl font-bold tracking-wide text-paper shadow-sm active:scale-[0.99] disabled:bg-line disabled:text-ink-faint"
+        className="mt-4 flex min-h-16 w-full items-center justify-center rounded-2xl bg-ochre px-4 py-3 text-center text-xl leading-tight font-bold tracking-wide text-paper shadow-sm transition-[transform,background-color] duration-100 active:scale-[0.98] disabled:bg-line disabled:text-ink-faint sm:text-2xl"
       >
         {busy ? L.savingDots : L.masterOpen}
       </button>
@@ -157,7 +168,7 @@ export default function MasterGate({
       <button
         type="button"
         onClick={onBack}
-        className="mt-3 w-full rounded-2xl border-2 border-line bg-paper py-3 text-lg font-bold text-ink-soft active:scale-[0.99]"
+        className="mt-2.5 flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-line bg-paper px-4 py-2.5 text-lg font-bold text-ink-soft active:scale-[0.98]"
       >
         {L.backToPin}
       </button>

@@ -182,13 +182,15 @@ export default async function ReportsPage({
                 key={product.product_name}
                 className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-3 text-base font-semibold text-ink"
               >
-                <span>
+                <span className="min-w-0 break-words">
                   {product.product_name}{" "}
-                  <span className="tnum font-medium text-ink-faint">
+                  <span className="tnum font-medium whitespace-nowrap text-ink-faint">
                     × {product.quantity}
                   </span>
                 </span>
-                <span className="tnum">{formatPeso(product.totalCents)}</span>
+                <span className="tnum shrink-0">
+                  {formatPeso(product.totalCents)}
+                </span>
               </li>
             ))}
           </ul>
@@ -272,7 +274,7 @@ export default async function ReportsPage({
                         key={item.id}
                         className="flex items-baseline justify-between gap-3 text-base font-medium text-ink"
                       >
-                        <span>
+                        <span className="min-w-0 break-words">
                           <span className="tnum font-semibold">
                             {item.quantity}×
                           </span>{" "}

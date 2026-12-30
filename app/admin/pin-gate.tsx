@@ -42,7 +42,7 @@ export default function PinGate({
           <button
             type="button"
             onClick={() => setMaster(true)}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-ochre/25 bg-ochre-soft py-3 text-lg font-bold text-ochre active:scale-[0.99]"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-ochre/25 bg-ochre-soft px-4 py-2 text-lg font-bold text-ochre active:scale-[0.98] sm:min-h-12 sm:py-2.5"
           >
             {L.forgotPin}
           </button>

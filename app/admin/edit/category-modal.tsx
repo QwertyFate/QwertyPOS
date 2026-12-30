@@ -36,10 +36,10 @@ export default function CategoryModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-4"
+      className="animate-fade fixed inset-0 z-50 flex items-stretch justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-4"
     >
-      <div className="flex w-full max-w-xl flex-col overflow-y-auto bg-card p-5 sm:rounded-3xl sm:border sm:border-line sm:p-6">
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink">
+      <div className="animate-rise flex w-full max-w-xl flex-col overflow-y-auto bg-card p-5 sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl sm:border sm:border-line sm:p-6">
+        <h2 className="font-display text-2xl font-semibold tracking-tight break-words text-balance text-ink sm:text-3xl">
           {category ? L.editCategoryTitle : L.addCategory}
         </h2>
 

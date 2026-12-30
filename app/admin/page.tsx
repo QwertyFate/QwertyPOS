@@ -72,28 +72,32 @@ export default async function AdminHome() {
       {isDefault && (
         <Link
           href="/admin/settings"
-          className="mb-4 flex items-start gap-3 rounded-2xl border-2 border-ochre/30 bg-ochre-soft p-4 text-lg font-semibold text-ochre active:scale-[0.99]"
+          className="animate-rise mb-4 flex items-start gap-3 rounded-2xl border-2 border-ochre/30 bg-ochre-soft p-4 text-lg font-semibold text-ochre active:scale-[0.99]"
         >
           <IconAlert className="mt-0.5 h-5 w-5 shrink-0" />
-          <span className="flex-1">{L.defaultPinWarning}</span>
+          <span className="min-w-0 flex-1 break-words">{L.defaultPinWarning}</span>
           <IconChevronRight className="mt-0.5 h-5 w-5 shrink-0" />
         </Link>
       )}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {tiles(L).map(({ href, Icon, title, sub }) => (
+      {/* 2 columns on tablet, 3 on wide screens; cards grow with long titles. */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+        {tiles(L).map(({ href, Icon, title, sub }, index) => (
           <Link
             key={href}
             href={href}
-            className="flex min-h-32 flex-col rounded-2xl border-2 border-line bg-card p-6 transition active:scale-[0.98] active:border-leaf active:bg-leaf-soft"
+            style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
+            className="animate-rise flex min-h-32 flex-col rounded-2xl border-2 border-line bg-card p-5 transition active:scale-[0.98] active:border-leaf active:bg-leaf-soft sm:p-6"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-leaf-soft text-leaf">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-leaf">
               <Icon className="h-5 w-5" />
             </span>
-            <span className="font-display mt-4 text-3xl font-semibold tracking-tight text-ink">
+            <span className="font-display mt-3 text-2xl leading-tight font-semibold tracking-tight break-words text-balance text-ink sm:mt-4 sm:text-3xl">
               {title}
             </span>
-            <span className="mt-1 flex items-center justify-between gap-2">
-              <span className="text-lg font-medium text-ink-faint">{sub}</span>
+            <span className="mt-auto flex items-end justify-between gap-2 pt-2">
+              <span className="min-w-0 text-base leading-snug font-medium break-words text-ink-faint sm:text-lg">
+                {sub}
+              </span>
               <IconChevronRight className="h-5 w-5 shrink-0 text-ink-faint" />
             </span>
           </Link>
