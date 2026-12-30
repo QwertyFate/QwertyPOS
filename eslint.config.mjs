@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local-only demo backend (plain .mjs, not part of the Next build):
+    "scripts/**",
   ]),
 ]);
 
